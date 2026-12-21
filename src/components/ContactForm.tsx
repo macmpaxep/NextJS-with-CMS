@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { trackOrderCreated } from "@/lib/analytics";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -19,6 +20,7 @@ export default function ContactForm() {
       });
       if (res.ok) {
         setStatus("sent");
+        trackOrderCreated();
         form.reset();
       } else {
         setStatus("error");

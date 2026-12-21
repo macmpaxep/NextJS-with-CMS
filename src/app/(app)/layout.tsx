@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "@fontsource/exo-2/500.css";
 import "@fontsource/exo-2/600.css";
 import "@fontsource/exo-2/700.css";
@@ -24,6 +25,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className="h-full antialiased">
+      <head>
+        <Script id="oaiq-pixel" strategy="afterInteractive">
+          {`!function(w,d,s,u){
+  if(w.oaiq)return;
+  var q=function(){q.q.push(arguments)};
+  q.q=[];w.oaiq=q;
+  var j=d.createElement(s);j.async=1;j.src=u;
+  var f=d.getElementsByTagName(s)[0];
+  f.parentNode.insertBefore(j,f);
+}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init",{pixelId:"FNZmZ9kECqGU127qp3LRUX",debug:true});`}
+        </Script>
+      </head>
       <body className="min-h-full flex flex-col bg-mist text-ink">
         <RequestModalProvider>
           <div className="sticky top-0 z-50">

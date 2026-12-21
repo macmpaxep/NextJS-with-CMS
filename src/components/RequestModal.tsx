@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { categories } from "@/data/categories";
 import { site } from "@/lib/site";
+import { trackOrderCreated } from "@/lib/analytics";
 
 type Props = {
   isOpen: boolean;
@@ -48,6 +49,7 @@ export default function RequestModal({ isOpen, onClose, presetProduct }: Props) 
       });
       if (res.ok) {
         setStatus("sent");
+        trackOrderCreated();
         form.reset();
       } else {
         setStatus("error");
