@@ -14,6 +14,7 @@ import "./globals.css";
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GoogleCounter from "@/components/GoogleCounter";
 import RequestModalProvider from "@/components/RequestModalProvider";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ oaiq("init",{pixelId:"FNZmZ9kECqGU127qp3LRUX",debug:true});`}
           <main className="flex-1">{children}</main>
           <Footer />
         </RequestModalProvider>
+        <GoogleCounter />
       </body>
     </html>
   );
